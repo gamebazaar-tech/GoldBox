@@ -6,14 +6,20 @@
 
 body {
     font-family: 'Orbitron', sans-serif;
-    background: #000;
     color: #fff;
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    /* Глубокий космос: тёмная синева + туманности */
+    background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(60, 0, 120, 0.35), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(0, 60, 140, 0.30), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 110%, rgba(120, 20, 80, 0.25), transparent 60%),
+        linear-gradient(180deg, #050510 0%, #0a0a1e 50%, #050510 100%);
+    background-attachment: fixed;
 }
 
-/* Космический фон: звёзды */
+/* ===== КОСМИЧЕСКИЙ ФОН: ЗВЁЗДЫ ===== */
 #stars-bg {
     position: fixed;
     top: 0;
@@ -30,60 +36,110 @@ body {
     background: #fff;
     border-radius: 50%;
     user-select: none;
+    animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
 }
 
-/* Луна */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 1; }
+}
+
+/* ===== ЛУНА НА ПОЛ ЭКРАНА (приглушённая, за контентом) ===== */
 #moon {
     position: fixed;
-    top: 10%;
-    right: 10%;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+    bottom: -22vh;
+    right: -14vw;
+    width: 72vh;              /* примерно пол экрана в высоту */
+    height: 72vh;
     border-radius: 50%;
-    box-shadow: inset -20px -20px 40px rgba(0,0,0,0.6);
-    z-index: 1;
+    z-index: 1;               /* ниже сайта (.site-layer), не мешает */
     pointer-events: none;
-    animation: moon-drift 120s linear infinite;
+    opacity: 0.45;            /* полупрозрачная, чтобы не слепила */
+    background:
+        radial-gradient(circle at 35% 32%, #d8d8e0 0%, #b8b8c4 35%, #8a8a96 70%, #5a5a66 100%);
+    box-shadow:
+        inset -30px -40px 80px rgba(0, 0, 0, 0.7),
+        0 0 120px rgba(180, 180, 220, 0.25);
+    animation: moon-drift 180s ease-in-out infinite alternate;
+}
+
+/* Кратеры луны */
+#moon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle 6% at 30% 25%, rgba(0,0,0,0.25) 99%, transparent),
+        radial-gradient(circle 4% at 55% 40%, rgba(0,0,0,0.2) 99%, transparent),
+        radial-gradient(circle 8% at 40% 60%, rgba(0,0,0,0.22) 99%, transparent),
+        radial-gradient(circle 3% at 65% 65%, rgba(0,0,0,0.18) 99%, transparent),
+        radial-gradient(circle 5% at 20% 50%, rgba(0,0,0,0.2) 99%, transparent);
 }
 
 @keyframes moon-drift {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(10px, 10px); }
+    from { transform: translate(0, 0); }
+    to   { transform: translate(-20px, 12px); }
 }
 
-/* Космические аппараты */
+/* ===== КОСМИЧЕСКИЕ АППАРАТЫ ===== */
 .spacecraft {
     position: fixed;
-    top: -50px;
-    left: calc(100% + 50px);
-    width: 60px;
-    height: 30px;
-    background: linear-gradient(90deg, #4f4f4f, #8f8f8f);
-    border-radius: 8px;
-    box-shadow: 0 0 15px rgba(100,100,255,0.4);
+    left: calc(100% + 80px);
+    width: 70px;
+    height: 32px;
     z-index: 2;
     pointer-events: none;
+    background: linear-gradient(180deg, #9aa0b8 0%, #565b70 60%, #33374a 100%);
+    border-radius: 8px 14px 14px 8px;
+    box-shadow: 0 0 15px rgba(120, 140, 255, 0.35);
     animation: fly linear infinite;
 }
 
+/* Солнечная панель */
 .spacecraft::before {
     content: '';
     position: absolute;
     top: 50%;
-    left: -15px;
-    width: 15px;
-    height: 15px;
-    background: radial-gradient(circle, #00f0ff, #00aaff);
+    left: 50%;
+    width: 34px;
+    height: 40px;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background:
+        linear-gradient(90deg,
+            #1a2a5e 0%, #2a4a9e 20%, #1a2a5e 40%,
+            #2a4a9e 60%, #1a2a5e 80%, #2a4a9e 100%);
+    border: 1px solid rgba(120, 160, 255, 0.6);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(80, 140, 255, 0.4);
+    z-index: -1;
+}
+
+/* Мигающий огонёк */
+.spacecraft::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateY(-50%);
+    background: #ff3b3b;
+    box-shadow: 0 0 8px 2px rgba(255, 60, 60, 0.8);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
 }
 
 @keyframes fly {
-    to { transform: translateX(-110vw); }
+    to { transform: translateX(-120vw); }
 }
 
-/* Сайт поверх фона */
+/* ===== САЙТ ПОВЕРХ ФОНА ===== */
 .site-layer {
     position: relative;
     z-index: 10;
@@ -238,4 +294,16 @@ body {
     color: #ff7b7b;
     font-size: 0.9em;
     min-height: 18px;
+}
+
+/* На мобильных луна чуть меньше, чтобы не занимала всё */
+@media (max-width: 768px) {
+    #moon {
+        width: 55vh;
+        height: 55vh;
+        opacity: 0.35;
+    }
+    .welcome-block h1 {
+        font-size: 2.4em;
+    }
 }
