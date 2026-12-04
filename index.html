@@ -5,7 +5,128 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GoldBox - Розыгрыши голды</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #050510;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Звёздное небо */
+        #stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Снег */
+        .snow-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            background: #fff;
+            border-radius: 50%;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Сайт поверх неба и снега */
+        .header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo { text-decoration: none; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: #ff6b00; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px #ff6b00;
+        }
+        .logo-text { font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+
+        .nav .btn-link {
+            margin-left: 20px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav .btn-link:hover { background: #ff6b00; transform: scale(1.05); box-shadow: 0 0 20px #ff6b00; }
+
+        .hero {
+            min-height: calc(100vh - 90px);
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 0 20px;
+            position: relative; z-index: 10;
+        }
+
+        .welcome-block h1 { font-size: 4em; margin-bottom: 20px; text-shadow: 0 0 20px rgba(255,107,0,0.6); }
+        .welcome-block p { font-size: 1.2em; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
+
+        .primary-btn {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff6b00, #ff9f43);
+            border: none; border-radius: 50px; color: white; font-size: 1.2em;
+            cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255,107,0,0.4);
+        }
+        .primary-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(255,107,0,0.6); }
+
+        .footer { position: relative; z-index: 10; padding: 20px; text-align: center; }
+
+        .modal {
+            display: none; position: fixed; z-index: 100;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: rgba(20,20,30,0.95); margin: 10% auto; padding: 30px;
+            border-radius: 20px; width: 80%; max-width: 400px; position: relative;
+            border: 1px solid rgba(255,107,0,0.3); box-shadow: 0 0 30px rgba(255,107,0,0.2);
+        }
+        .close-modal {
+            position: absolute; top: 10px; right: 20px; color: #aaa;
+            font-size: 28px; font-weight: bold; cursor: pointer;
+        }
+        .close-modal:hover { color: #ff6b00; }
+        .modal form input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border: 1px solid #555; border-radius: 10px;
+            background: #2a2a3a; color: #fff; outline: none;
+        }
+        .modal form button {
+            width: 100%; padding: 12px; background: #ff6b00; color: white;
+            border: none; border-radius: 10px; font-size: 1em; cursor: pointer; margin-top: 10px;
+        }
+        .error-message { color: #ff7b7b; font-size: 0.9em; min-height: 18px; }
+    </style>
 </head>
 <body>
     <canvas id="stars"></canvas>
@@ -14,29 +135,27 @@
     <header class="header">
         <a href="#" class="logo">
             <div class="logo-icon">GB</div>
-            <span class="logo-text snow-target">GoldBox</span>
+            <span class="logo-text">GoldBox</span>
         </a>
         <nav class="nav">
-            <a href="#" class="btn-link login-btn snow-target">Вход</a>
-            <a href="#" class="btn-link register-btn snow-target">Регистрация</a>
+            <a href="#" class="btn-link login-btn">Вход</a>
+            <a href="#" class="btn-link register-btn">Регистрация</a>
         </nav>
     </header>
 
     <main class="container">
         <section class="hero">
             <div class="welcome-block">
-                <h1 class="snow-target">Добро пожаловать в GoldBox!</h1>
-                <p class="snow-target">Розыгрыши, раздачи и заработок игровой валюты.</p>
-                <a href="#" class="btn primary-btn snow-target">Участвовать</a>
+                <h1>Добро пожаловать в GoldBox!</h1>
+                <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
+                <a href="#" class="btn primary-btn">Участвовать</a>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p class="snow-target">&copy; 2026 GoldBox</p>
+        <p>&copy; 2026 GoldBox</p>
     </footer>
-
-    <div class="ground" id="ground"></div>
 
     <!-- Модальные окна -->
     <div class="modal" id="register-modal">
@@ -67,8 +186,9 @@
         </div>
     </div>
 
+    <!-- Скрипты -->
     <script>
-        // ===== Звёзды =====
+        // Звёздное небо
         (function(){
             const c = document.getElementById('stars');
             const ctx = c.getContext('2d');
@@ -96,25 +216,9 @@
             requestAnimationFrame(draw);
         })();
 
-        // ===== Снег и сугробы =====
+        // Снег без сугробов
         (function(){
             const cont = document.getElementById('snow-container');
-            const targets = document.querySelectorAll('.snow-target');
-            const ground = document.getElementById('ground');
-
-            function rect(el){
-                const r = el.getBoundingClientRect();
-                return {x:r.left, y:r.top, w:r.width, h:r.height};
-            }
-
-            function hitTarget(fx){
-                for(const t of targets){
-                    const r = rect(t);
-                    if(fx >= r.x && fx <= r.x+r.w) return t;
-                }
-                return null;
-            }
-
             function createSnow(){
                 const fl = document.createElement('div');
                 fl.classList.add('snowflake');
@@ -125,37 +229,12 @@
                 const dur = 6000 + Math.random()*5000;
                 fl.style.animationDuration = dur+'ms';
                 cont.appendChild(fl);
-
-                const check = setInterval(()=>{
-                    const cur = fl.getBoundingClientRect().top;
-                    const tgt = hitTarget(parseFloat(fl.style.left));
-                    if(tgt && cur >= rect(tgt).y + rect(tgt).h*0.7){
-                        clearInterval(check);
-                        fl.remove();
-                        pileOn(tgt, parseFloat(fl.style.left));
-                        return;
-                    }
-                    if(cur > window.innerHeight+20){ clearInterval(check); fl.remove(); }
-                }, 120);
-
-                setTimeout(()=>{ clearInterval(check); fl.remove(); }, dur+200);
+                setTimeout(()=>{ fl.remove(); }, dur+200);
             }
-
-            function pileOn(target, fx){
-                const cap = document.createElement('div');
-                cap.classList.add('snowcap');
-                const r = rect(target);
-                const offset = ((fx - (r.x+r.w/2)) / r.w) * 12;
-                cap.style.left = 'calc(50% + '+offset+'px)';
-                target.appendChild(cap);
-                setTimeout(()=>cap.remove(), 9000);
-            }
-
             setInterval(createSnow, 140);
-            for(let i=0;i<4;i++){ const m=document.createElement('div'); m.classList.add('mound'); ground.appendChild(m); }
         })();
 
-        // ===== Модальные окна =====
+        // Модальные окна
         document.querySelector('.register-btn').addEventListener('click', ()=>{
             document.getElementById('register-modal').style.display='block';
         });
@@ -164,15 +243,17 @@
         });
         document.querySelectorAll('.close-modal').forEach(btn=>{
             btn.addEventListener('click', ()=>{
-                document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
+                document.querySelectorAll('.modal').forEach(modal=>modal.style.display='none');
             });
         });
         window.addEventListener('click', e=>{
             if(e.target.classList.contains('modal')) e.target.style.display='none';
         });
-        document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.querySelectorAll('.modal').forEach(m=>m.style.display='none'); });
+        document.addEventListener('keydown', e=>{
+            if(e.key==='Escape') document.querySelectorAll('.modal').forEach(modal=>modal.style.display='none');
+        });
 
-        // ===== Firebase =====
+        // Firebase
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -181,8 +262,8 @@
             authDomain: "goldbox-6e53b.firebaseapp.com",
             projectId: "goldbox-6e53b",
             storageBucket: "goldbox-6e53b.appspot.com",
-            messagingSenderId: "925467184868",
-            appId: "1:925467184868:web:48338d4690979d48a526f1"
+            messagingSenderId: "92547184868",
+            appId: "1:92547184868:web:48338d4690979d48a526f1"
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -203,11 +284,11 @@
         document.getElementById('login-form').addEventListener('submit', function(e){
             e.preventDefault();
             const email = document.getElementById('login-email').value;
-            const pass = document.getElementById('login-password').value;
-            const err = document.getElementById('login-error');
+            const pass = document.getElementId('login-password').value;
+            const err = document.getElementId('login-error').value;
             signInWithEmailAndPassword(auth, email, pass)
                 .then(()=>{ document.getElementById('login-modal').style.display='none'; })
-                .catch((error)=>{ err.textContent = error.message; });
+            .catch((error)=>{ err.textContent = error.message; });
         });
     </script>
 </body>
