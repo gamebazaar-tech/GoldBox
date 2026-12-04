@@ -1,146 +1,164 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GoldBox - Космический сайт</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldBox - Космический сайт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- КОСМИЧЕСКИЙ ФОН -->
-    <div id="stars-bg"></div>
-    <div id="moon"></div>
+<!-- Космический фон -->
+<div id="stars-bg"></div>
+<div id="moon"></div>
 
-    <!-- HEADER SECTION -->
-    <div class="site-layer">
-        <header class="header">
-            <a href="#" class="logo">
-                <div class="logo-icon">GB</div>
-                <span class="logo-text">GoldBox</span>
-            </a>
-            <nav class="nav">
-                <a href="#" class="btn-link" id="login-btn">Вход</a>
-                <a href="#" class="btn-link" id="register-btn">Регистрация</a>
-            </nav>
-        </header>
+<!-- Сайт поверх фона -->
+<div class="site-layer">
 
-        <!-- MAIN SECTION -->
-        <main class="hero">
-            <div class="welcome-block">
-                <h1>Добро пожаловать в GoldBox!</h1>
-                <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
-                <button class="primary-btn">Участвовать</button>
-            </div>
-        </main>
+  <header class="header">
+    <a href="#" class="logo">
+      <span class="garland-wrap">
+        <span class="garland-layer"></span>
+        <svg class="garland-wire" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wire-path" d="M2,10 Q75,62 150,12 Q225,62 298,10"/>
+        </svg>
+        <span class="logo-icon">GB</span>
+        <span class="logo-text">GoldBox</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#" class="btn-link" id="open-login">Вход</a>
+      <a href="#" class="btn-link" id="open-register">Регистрация</a>
+    </nav>
+  </header>
 
-        <!-- FOOTER SECTION -->
-        <footer class="footer">
-            <p>&copy; 2026 GoldBox</p>
-        </footer>
+  <main class="hero">
+    <div class="welcome-block">
+      <h1>Добро пожаловать в GoldBox!</h1>
+      <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
+      <button class="primary-btn">Участвовать</button>
     </div>
+  </main>
 
-    <!-- MODAL: Регистрация -->
-    <div class="modal" id="register-modal">
-        <div class="modal-content">
-            <span class="close-modal" data-close="register-modal">&times;</span>
-            <h3>Регистрация на GoldBox</h3>
-            <form id="register-form">
-                <input type="text" placeholder="Никнейм" required>
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Пароль" required>
-                <div class="error-message" id="register-error"></div>
-                <button type="submit">Зарегистрироваться</button>
-            </form>
-        </div>
-    </div>
+  <footer class="footer">© 2026 GoldBox</footer>
+</div>
 
-    <!-- MODAL: Вход -->
-    <div class="modal" id="login-modal">
-        <div class="modal-content">
-            <span class="close-modal" data-close="login-modal">&times;</span>
-            <h3>Вход</h3>
-            <form id="login-form">
-                <input type="text" placeholder="Никнейм или Email" required>
-                <input type="password" placeholder="Пароль" required>
-                <div class="error-message" id="login-error"></div>
-                <button type="submit">Войти</button>
-            </form>
-        </div>
-    </div>
+<!-- Модалка: Регистрация -->
+<div class="modal" id="register-modal">
+  <div class="modal-content">
+    <span class="close-modal" data-close="register-modal">&times;</span>
+    <h3>Регистрация на GoldBox</h3>
+    <form>
+      <input type="text" placeholder="Ник" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Пароль" required>
+      <div class="error-message"></div>
+      <button type="button" class="primary-btn">Зарегистрироваться</button>
+    </form>
+  </div>
+</div>
 
-    <script>
-        // ===== ЗВЁЗДЫ =====
-        const starsBg = document.getElementById('stars-bg');
-        const STARS_COUNT = 180;
-        for (let i = 0; i < STARS_COUNT; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            const size = Math.random() * 2.5 + 1;
-            star.style.width = size + 'px';
-            star.style.height = size + 'px';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.opacity = Math.random() * 0.7 + 0.3;
-            star.style.setProperty('--twinkle-duration', (Math.random() * 4 + 2) + 's');
-            star.style.setProperty('--twinkle-delay', Math.random() * 5 + 's');
-            if (Math.random() < 0.15) {
-                star.style.boxShadow = '0 0 6px 1px rgba(255,255,255,0.8)';
-            }
-            starsBg.appendChild(star);
-        }
+<!-- Модалка: Вход -->
+<div class="modal" id="login-modal">
+  <div class="modal-content">
+    <span class="close-modal" data-close="login-modal">&times;</span>
+    <h3>Вход</h3>
+    <form>
+      <input type="text" placeholder="Ник или Email" required>
+      <input type="password" placeholder="Пароль" required>
+      <div class="error-message"></div>
+      <button type="button" class="primary-btn">Войти</button>
+    </form>
+  </div>
+</div>
 
-        // ===== КОСМИЧЕСКИЕ АППАРАТЫ =====
-        function spawnSpacecraft() {
-            const sc = document.createElement('div');
-            sc.classList.add('spacecraft');
-            const top = Math.random() * 70 + 5;
-            const scale = Math.random() * 0.6 + 0.5;
-            const duration = Math.random() * 12 + 10;
-            sc.style.top = top + '%';
-            sc.style.transform = 'scale(' + scale + ')';
-            sc.style.animationDuration = duration + 's';
-            document.body.appendChild(sc);
-            setTimeout(() => sc.remove(), duration * 1000);
-        }
-        // первые три аппарата почти сразу, дальше — каждые 4-9 секунд
-        setTimeout(spawnSpacecraft, 800);
-        setTimeout(spawnSpacecraft, 2500);
-        setTimeout(spawnSpacecraft, 5000);
-        setInterval(() => {
-            if (Math.random() < 0.7) spawnSpacecraft();
-        }, 5000);
+<script>
+// ===== ЗВЁЗДЫ =====
+(function () {
+  const bg = document.getElementById('stars-bg');
+  const STARS_COUNT = 180;
+  let html = '';
+  for (let i = 0; i < STARS_COUNT; i++) {
+    const size = (Math.random() * 2.2 + 1).toFixed(1);
+    const x = (Math.random() * 100).toFixed(2);
+    const y = (Math.random() * 100).toFixed(2);
+    const dur = (Math.random() * 3 + 2).toFixed(2);
+    const delay = (Math.random() * 5).toFixed(2);
+    const bright = Math.random() > 0.92;
+    html += `<span class="star${bright ? ' star-bright' : ''}" style="
+      width:${size}px;height:${size}px;
+      left:${x}%;top:${y}%;
+      --twinkle-duration:${dur}s;--twinkle-delay:${delay}s;"></span>`;
+  }
+  bg.innerHTML = html;
+})();
 
-        // ===== МОДАЛЬНЫЕ ОКНА =====
-        const registerModal = document.getElementById('register-modal');
-        const loginModal = document.getElementById('login-modal');
-        document.getElementById('register-btn').addEventListener('click', e => {
-            e.preventDefault();
-            registerModal.style.display = 'block';
-        });
-        document.getElementById('login-btn').addEventListener('click', e => {
-            e.preventDefault();
-            loginModal.style.display = 'block';
-        });
-        document.querySelectorAll('.close-modal').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.getElementById(btn.dataset.close).style.display = 'none';
-            });
-        });
-        window.addEventListener('click', e => {
-            if (e.target === registerModal) registerModal.style.display = 'none';
-            if (e.target === loginModal) loginModal.style.display = 'none';
-        });
-        document.getElementById('register-form').addEventListener('submit', e => {
-            e.preventDefault();
-            document.getElementById('register-error').textContent = 'Демо-версия: регистрация пока не подключена.';
-        });
-        document.getElementById('login-form').addEventListener('submit', e => {
-            e.preventDefault();
-            document.getElementById('login-error').textContent = 'Демо-версия: вход пока не подключен.';
-        });
-    </script>
+// ===== КОСМИЧЕСКИЕ АППАРАТЫ =====
+(function () {
+  function launch() {
+    const sc = document.createElement('div');
+    sc.className = 'spacecraft';
+    const top = Math.random() * 60 + 5;
+    const scale = 0.5 + Math.random() * 0.8;
+    const dur = 24 / scale + Math.random() * 10;
+    sc.style.top = top + 'vh';
+    sc.style.transform = `scale(${scale.toFixed(2)})`;
+    sc.style.animationDuration = dur.toFixed(1) + 's';
+    sc.addEventListener('animationend', () => sc.remove());
+    document.body.appendChild(sc);
+  }
+  setTimeout(launch, 2000);
+  setInterval(() => { if (Math.random() < 0.6) launch(); }, 7000);
+})();
+
+// ===== ГИРЛЯНДА ВОКРУГ ЛОГОТИПА =====
+(function () {
+  const wrap = document.querySelector('.garland-wrap');
+  const svg = wrap.querySelector('.garland-wire');
+  const path = svg.querySelector('.wire-path');
+  const layer = wrap.querySelector('.garland-layer');
+  const colors = ['#ff4d4d', '#ffd24d', '#4dff88', '#4db8ff', '#ff9f43', '#ff6bd6', '#ffe94d'];
+  const count = 14;
+  const len = path.getTotalLength();
+  const w = svg.viewBox.baseVal.width;
+  const h = svg.viewBox.baseVal.height;
+  for (let i = 1; i <= count; i++) {
+    const p = path.getPointAtLength(len * i / (count + 1));
+    const bulb = document.createElement('span');
+    bulb.className = 'garland-bulb';
+    bulb.style.left = (p.x / w * 100) + '%';
+    bulb.style.top = (p.y / h * 100) + '%';
+    const c = colors[i % colors.length];
+    bulb.style.background = `radial-gradient(circle at 35% 30%, #fff 0%, ${c} 65%)`;
+    bulb.style.color = c;
+    bulb.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+    bulb.style.animationDuration = (1.3 + Math.random() * 1.4).toFixed(2) + 's';
+    layer.appendChild(bulb);
+  }
+})();
+
+// ===== МОДАЛКИ =====
+(function () {
+  document.getElementById('open-login').addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('login-modal').style.display = 'block';
+  });
+  document.getElementById('open-register').addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('register-modal').style.display = 'block';
+  });
+  document.querySelectorAll('.close-modal').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById(btn.dataset.close).style.display = 'none';
+    });
+  });
+  window.addEventListener('click', function (e) {
+    if (e.target.classList.contains('modal')) e.target.style.display = 'none';
+  });
+})();
+</script>
 </body>
 </html>
