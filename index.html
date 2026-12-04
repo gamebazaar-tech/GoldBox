@@ -3,60 +3,100 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldBox - Розыгрыши голды</title>
+    <title>GoldBox - Космический сайт</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Orbitron', sans-serif;
-            background: #050510;
+            background: #000;
             color: #fff;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Звёздное небо */
-        #stars {
+        /* Космический фон: звёзды */
+        #stars-bg {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
             z-index: 0;
             pointer-events: none;
-        }
-
-        /* Снег */
-        .snow-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 5;
             overflow: hidden;
         }
 
-        .snowflake {
+        .star {
             position: absolute;
-            top: -12px;
             background: #fff;
             border-radius: 50%;
             user-select: none;
-            animation: fall linear infinite;
         }
 
-        @keyframes fall {
-            to { transform: translateY(110vh) rotate(360deg); }
+        /* Луна */
+        #moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+            border-radius: 50%;
+            box-shadow: inset -20px -20px 40px rgba(0,0,0,0.6);
+            z-index: 1;
+            pointer-events: none;
+            animation: moon-drift 120s linear infinite;
         }
 
-        /* Сайт поверх неба и снега */
+        @keyframes moon-drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* Космические аппараты */
+        .spacecraft {
+            position: fixed;
+            top: -50px;
+            left: calc(100% + 50px);
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(90deg, #4f4f4f, #8f8f8f);
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(100,100,255,0.4);
+            z-index: 2;
+            pointer-events: none;
+            animation: fly linear infinite;
+        }
+
+        .spacecraft::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #00f0ff, #00aaff);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes fly {
+            to { transform: translateX(-110vw); }
+        }
+
+        /* Сайт поверх фона */
+        .site-layer {
+            position: relative;
+            z-index: 10;
+        }
+
         .header {
             padding: 20px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: relative;
-            z-index: 10;
         }
 
         .logo { text-decoration: none; color: #fff; display: flex; align-items: center; gap: 10px; }
@@ -81,10 +121,10 @@
         .nav .btn-link:hover { background: #ff6b00; transform: scale(1.05); box-shadow: 0 0 20px #ff6b00; }
 
         .hero {
-            min-height: calc(100vh - 90px);
+            min-height: calc(100vh - 40px);
             display: flex; align-items: center; justify-content: center;
             text-align: center; padding: 0 20px;
-            position: relative; z-index: 10;
+            position: relative;
         }
 
         .welcome-block h1 { font-size: 4em; margin-bottom: 20px; text-shadow: 0 0 20px rgba(255,107,0,0.6); }
@@ -99,7 +139,7 @@
         }
         .primary-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(255,107,0,0.6); }
 
-        .footer { position: relative; z-index: 10; padding: 20px; text-align: center; }
+        .footer { padding: 20px; text-align: center; }
 
         .modal {
             display: none; position: fixed; z-index: 100;
@@ -129,109 +169,97 @@
     </style>
 </head>
 <body>
-    <canvas id="stars"></canvas>
-    <div class="snow-container" id="snow-container"></div>
+    <!-- Космический фон -->
+    <div id="stars-bg"></div>
+    <div id="moon"></div>
 
-    <header class="header">
-        <a href="#" class="logo">
-            <div class="logo-icon">GB</div>
-            <span class="logo-text">GoldBox</span>
-        </a>
-        <nav class="nav">
-            <a href="#" class="btn-link login-btn">Вход</a>
-            <a href="#" class="btn-link register-btn">Регистрация</a>
-        </nav>
-    </header>
+    <!-- Сайт поверх фона -->
+    <div class="site-layer">
+        <header class="header">
+            <a href="#" class="logo">
+                <div class="logo-icon">GB</div>
+                <span class="logo-text">GoldBox</span>
+            </a>
+            <nav class="nav">
+                <a href="#" class="btn-link login-btn">Вход</a>
+                <a href="#" class="btn-link register-btn">Регистрация</a>
+            </nav>
+        </header>
 
-    <main class="container">
-        <section class="hero">
-            <div class="welcome-block">
-                <h1>Добро пожаловать в GoldBox!</h1>
-                <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
-                <a href="#" class="btn primary-btn">Участвовать</a>
+        <main class="container">
+            <section class="hero">
+                <div class="welcome-block">
+                    <h1>Добро пожаловать в GoldBox!</h1>
+                    <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
+                    <a href="#" class="btn primary-btn">Участвовать</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 GoldBox</p>
+        </footer>
+
+        <!-- Модальные окна -->
+        <div class="modal" id="register-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Регистрация на GoldBox</h3>
+                <form id="register-form">
+                    <input type="text" id="reg-nickname" placeholder="Псевдоним" required>
+                    <input type="email" id="reg-email" placeholder="Почта" required>
+                    <input type="password" id="reg-password" placeholder="Пароль" required>
+                    <input type="password" id="reg-repeat" placeholder="Повторите пароль" required>
+                    <div id="register-error" class="error-message"></div>
+                    <button type="submit" class="btn">Зарегистрироваться</button>
+            </form>
+        </div>
+        </div>
+
+        <div class="modal" id="login-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Вход</h3>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Почта" required>
+                    <input type="password" id="login-password" placeholder="Пароль" required>
+                    <div id="login-error" class="error-message"></div>
+                    <button type="submit" class="btn">Вимен</button>
+                </form>
             </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <p>&copy; 2026 GoldBox</p>
-    </footer>
-
-    <!-- Модальные окна -->
-    <div class="modal" id="register-modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h3>Регистрация на GoldBox</h3>
-            <form id="register-form">
-                <input type="text" id="reg-nickname" placeholder="Псевдоним" required>
-                <input type="email" id="reg-email" placeholder="Почта" required>
-                <input type="password" id="reg-password" placeholder="Пароль" required>
-                <input type="password" id="reg-repeat" placeholder="Повторите пароль" required>
-                <div id="register-error" class="error-message"></div>
-                <button type="submit" class="btn">Зарегистрироваться</button>
-            </form>
         </div>
     </div>
 
-    <div class="modal" id="login-modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h3>Вход</h3>
-            <form id="login-form">
-                <input type="email" id="login-email" placeholder="Почта" required>
-                <input type="password" id="login-password" placeholder="Пароль" required>
-                <div id="login-error" class="error-message"></div>
-                <button type="submit" class="btn">Войти</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Скрипты -->
     <script>
-        // Звёздное небо
+        // Звёзды
         (function(){
-            const c = document.getElementById('stars');
-            const ctx = c.getContext('2d');
-            let W, H, stars = [];
-            function resize(){
-                W = c.width = window.innerWidth;
-                H = c.height = window.innerHeight;
-                stars = [];
-                const count = Math.min(220, Math.floor(W*H/4200));
-                for(let i=0;i<count;i++){
-                    stars.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+0.3, s:Math.random()*0.5+0.2, ph:Math.random()*Math.PI*2});
-                }
+            const cont = document.getElementById('stars-bg');
+            const count = 180;
+            for(let i=0;i<count;i++){
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random()*2+0.5;
+                star.style.width = size+'px';
+                star.style.height = size+'px';
+                star.style.left = Math.random()*100+'vw';
+                star.style.top = Math.random()*100+'vh';
+                star.style.opacity = Math.random()*0.8+0.2;
+                cont.appendChild(star);
             }
-            resize();
-            window.addEventListener('resize', resize);
-            function draw(t){
-                ctx.clearRect(0,0,W,H);
-                for(const st of stars){
-                    const a = 0.4 + 0.6*Math.sin(t*0.001*st.s + st.ph);
-                    ctx.fillStyle = 'rgba(255,255,255,'+a+')';
-                    ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2); ctx.fill();
-                }
-                requestAnimationFrame(draw);
-            }
-            requestAnimationFrame(draw);
         })();
 
-        // Снег без сугробов
+        // Космические аппараты
         (function(){
-            const cont = document.getElementById('snow-container');
-            function createSnow(){
-                const fl = document.createElement('div');
-                fl.classList.add('snowflake');
-                const size = Math.random()*4+2;
-                fl.style.width = size+'px';
-                fl.style.height = size+'px';
-                fl.style.left = Math.random()*100+'vw';
-                const dur = 6000 + Math.random()*5000;
-                fl.style.animationDuration = dur+'ms';
-                cont.appendChild(fl);
-                setTimeout(()=>{ fl.remove(); }, dur+200);
+            const cont = document.body;
+            function createCraft(){
+                const craft = document.createElement('div');
+                craft.classList.add('spacecraft');
+                craft.style.top = Math.random()*80+'vh';
+                craft.style.animationDuration = (15 + Math.random()*15)+'s';
+                cont.appendChild(craft);
+                setTimeout(()=>craft.remove(), parseFloat(craft.style.animationDuration)*1000 + 500);
             }
-            setInterval(createSnow, 140);
+            setInterval(createCraft, 3000);
         })();
 
         // Модальные окна
@@ -262,8 +290,8 @@
             authDomain: "goldbox-6e53b.firebaseapp.com",
             projectId: "goldbox-6e53b",
             storageBucket: "goldbox-6e53b.appspot.com",
-            messagingSenderId: "92547184868",
-            appId: "1:92547184868:web:48338d4690979d48a526f1"
+            messagingSenderId: "925467184868",
+            appId: "1:925467184868:web:48338d469079d48a526f1"
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -281,15 +309,7 @@
                 .catch((error)=>{ err.textContent = error.message; });
         });
 
-        document.getElementById('login-form').addEventListener('submit', function(e){
-            e.preventDefault();
-            const email = document.getElementById('login-email').value;
-            const pass = document.getElementId('login-password').value;
-            const err = document.getElementId('login-error').value;
-            signInWithEmailAndPassword(auth, email, pass)
-                .then(()=>{ document.getElementById('login-modal').style.display='none'; })
-            .catch((error)=>{ err.textContent = error.message; });
-        });
-    </script>
+        document.getElementBy летать космические аппараты и луна будет на пол экрана (задний фон чтоб не мешалась) самое главное звезды.
+        </script>
 </body>
 </html>
