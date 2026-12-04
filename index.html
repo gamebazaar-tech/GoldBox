@@ -1,30 +1,118 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoldBox - Розыгрыши голды</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldBox</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header class="header">
-        <div class="logo">GoldBox</div>
-        <nav>
-            <a href="#" class="btn">Вход</a>
-            <a href="#" class="btn register-btn">Регистрация</a>
-        </nav>
-    </header>
+  <header class="header">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <span class="sg">GB</span>
+      </div>
+      <span class="logo-text">GoldBox</span>
+    </a>
+    <nav class="nav">
+      <a href="#" class="btn-link login-btn">Вход</a>
+      <a href="#" class="btn-link register-btn">Регистрация</a>
+    </nav>
+  </header>
 
-    <main class="container">
-        <section class="hero">
-            <h1>Добро пожаловать в GoldBox!</h1>
-            <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
-            <a href="#" class="btn primary-btn">Участвовать</a>
-        </section>
-    </main>
+  <main class="container">
+    <section class="hero fade-in">
+      <div class="welcome-block">
+        <h2 class="welcome-pre">Добро пожаловать в</h2>
+        <h1 class="welcome-title">GoldBox!</h1>
+        <p class="welcome-cta">Розыгрыши, раздачи и заработок игровой валюты.</p>
+        <a href="#" class="btn primary-btn">Участвовать</a>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2026 GoldBox</p>
-    </footer>
+  <footer class="footer">
+    <p>&copy; 2026 GoldBox</p>
+  </footer>
+
+  <!-- Модальное окно регистрации -->
+  <div class="modal" id="register-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>Регистрация на GoldBox</h3>
+      <form id="register-form">
+        <input type="text" id="reg-nickname" placeholder="Псевдоним" required />
+        <input type="email" id="reg-email" placeholder="Почта" required />
+        <input type="password" id="reg-password" placeholder="Пароль" required />
+        <input type="password" id="reg-repeat" placeholder="Повторите пароль" required />
+        <div id="register-error" class="error-message"></div>
+        <button type="submit" class="btn">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно входа -->
+  <div class="modal" id="login-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>Вход</h3>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Почта" required />
+        <input type="password" id="login-password" placeholder="Пароль" required />
+        <div id="login-error" class="error-message"></div>
+        <button type="submit" class="btn">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Подключение Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtxTbp_gqGph4NYQP-DRGdzsn9dA5JDqE",
+      authDomain: "goldbox-6e53b.firebaseapp.com",
+      projectId: "goldbox-6e53b",
+      storageBucket: "goldbox-6e53b.appspot.com",
+      messagingSenderId: "925467184868",
+      appId: "1:925467184868:web:48338d4690979d48a526f1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Регистрация
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          alert('Регистрация успешна! Добро пожаловать, ' + userCredential.user.email);
+          document.getElementById('register-modal').style.display = 'none';
+        })
+        .catch((error) => {
+          document.getElementById('register-error').innerText = error.message;
+        });
+    });
+
+    // Вход
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          alert('Вход выполнен успешно!');
+          document.getElementById('login-modal').style.display = 'none';
+        })
+        .catch((error) => {
+          document.getElementById('login-error').innerText = error.message;
+        });
+    });
+  </script>
 </body>
 </html>
