@@ -10,11 +10,13 @@
     <header class="header">
         <a href="index.html" class="logo-link">GoldBox</a>
 
-        <div class="auth-buttons">
+        <!-- Блок авторизации (есть id auth-buttons!) -->
+        <div id="auth-buttons" class="auth-buttons">
             <button id="login-btn" class="btn-login">Войти</button>
             <button id="register-btn" class="btn-register">Регистрация</button>
         </div>
 
+        <!-- Блок пользователя после входа -->
         <div id="user-info" class="user-info" style="display: none;">
             <span id="user-balance">Баланс: —</span>
             <button id="logout-btn" class="btn btn-small">Выйти</button>
@@ -24,8 +26,10 @@
     <main class="main">
         <h1>Кейсы Standoff 2</h1>
 
+        <!-- Кейсы для авторизованных -->
         <div class="cases-list" id="cases-list"></div>
 
+        <!-- Приветствие для гостей -->
         <div class="welcome-block">
             <h2 class="welcome-title">Добро пожаловать<br>в GoldBox</h2>
             <p class="welcome-subtitle">Регистрируй свой аккаунт и начинай свой путь вместе с GoldBox. Получай бонусы, открывай эксклюзивные кейсы и стань частью нашего комьюнити!</p>
