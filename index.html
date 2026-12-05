@@ -6,159 +6,71 @@
 <title>GoldBox - Космический сайт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- Космический фон -->
 <div id="stars-bg"></div>
 <div id="moon"></div>
 
-<!-- Сайт поверх фона -->
 <div class="site-layer">
-
+  <!-- HEADER -->
   <header class="header">
     <a href="#" class="logo">
-      <span class="garland-wrap">
-        <span class="garland-layer"></span>
-        <svg class="garland-wire" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
-          <path class="wire-path" d="M2,10 Q75,62 150,12 Q225,62 298,10"/>
-        </svg>
-        <span class="logo-icon">GB</span>
-        <span class="logo-text">GoldBox</span>
-      </span>
+      <span class="logo-icon">GB</span>
+      <span class="logo-wrap"><span class="garland" id="garland"></span>GB GoldBox</span>
     </a>
     <nav class="nav">
       <a href="#" class="btn-link" id="open-login">Вход</a>
       <a href="#" class="btn-link" id="open-register">Регистрация</a>
+      <span class="user-chip" id="user-chip" style="display:none"></span>
+      <a href="#" class="btn-link btn-logout" id="logout-btn" style="display:none">Выйти</a>
     </nav>
   </header>
 
+  <!-- MAIN -->
   <main class="hero">
     <div class="welcome-block">
       <h1>Добро пожаловать в GoldBox!</h1>
       <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
-      <button class="primary-btn">Участвовать</button>
+      <button class="primary-btn" id="participate-btn">Участвовать</button>
     </div>
   </main>
 
   <footer class="footer">© 2026 GoldBox</footer>
 </div>
 
-<!-- Модалка: Регистрация -->
+<!-- МОДАЛКА: РЕГИСТРАЦИЯ -->
 <div class="modal" id="register-modal">
   <div class="modal-content">
-    <span class="close-modal" data-close="register-modal">&times;</span>
+    <span class="close-modal" data-close>&times;</span>
     <h3>Регистрация на GoldBox</h3>
-    <form>
-      <input type="text" placeholder="Ник" required>
-      <input type="email" placeholder="Email" required>
-      <input type="password" placeholder="Пароль" required>
-      <div class="error-message"></div>
-      <button type="button" class="primary-btn">Зарегистрироваться</button>
+    <form id="register-form" autocomplete="on">
+      <input type="email" id="reg-email" name="email" placeholder="E-mail" required>
+      <input type="password" id="reg-password" name="password" placeholder="Пароль (минимум 6 символов)" required>
+      <input type="password" id="reg-password2" name="password2" placeholder="Повторите пароль" required>
+      <div class="error-message" id="reg-error"></div>
+      <button type="submit">Зарегистрироваться</button>
     </form>
   </div>
 </div>
 
-<!-- Модалка: Вход -->
+<!-- МОДАЛКА: ВХОД -->
 <div class="modal" id="login-modal">
   <div class="modal-content">
-    <span class="close-modal" data-close="login-modal">&times;</span>
+    <span class="close-modal" data-close>&times;</span>
     <h3>Вход</h3>
-    <form>
-      <input type="text" placeholder="Ник или Email" required>
-      <input type="password" placeholder="Пароль" required>
-      <div class="error-message"></div>
-      <button type="button" class="primary-btn">Войти</button>
+    <form id="login-form" autocomplete="on">
+      <input type="email" id="login-email" name="email" placeholder="E-mail" required>
+      <input type="password" id="login-password" name="password" placeholder="Пароль" required>
+      <div class="error-message" id="login-error"></div>
+      <button type="submit">Войти</button>
     </form>
   </div>
 </div>
 
-<script>
-// ===== ЗВЁЗДЫ =====
-(function () {
-  const bg = document.getElementById('stars-bg');
-  const STARS_COUNT = 180;
-  let html = '';
-  for (let i = 0; i < STARS_COUNT; i++) {
-    const size = (Math.random() * 2.2 + 1).toFixed(1);
-    const x = (Math.random() * 100).toFixed(2);
-    const y = (Math.random() * 100).toFixed(2);
-    const dur = (Math.random() * 3 + 2).toFixed(2);
-    const delay = (Math.random() * 5).toFixed(2);
-    const bright = Math.random() > 0.92;
-    html += `<span class="star${bright ? ' star-bright' : ''}" style="
-      width:${size}px;height:${size}px;
-      left:${x}%;top:${y}%;
-      --twinkle-duration:${dur}s;--twinkle-delay:${delay}s;"></span>`;
-  }
-  bg.innerHTML = html;
-})();
-
-// ===== КОСМИЧЕСКИЕ АППАРАТЫ =====
-(function () {
-  function launch() {
-    const sc = document.createElement('div');
-    sc.className = 'spacecraft';
-    const top = Math.random() * 60 + 5;
-    const scale = 0.5 + Math.random() * 0.8;
-    const dur = 24 / scale + Math.random() * 10;
-    sc.style.top = top + 'vh';
-    sc.style.transform = `scale(${scale.toFixed(2)})`;
-    sc.style.animationDuration = dur.toFixed(1) + 's';
-    sc.addEventListener('animationend', () => sc.remove());
-    document.body.appendChild(sc);
-  }
-  setTimeout(launch, 2000);
-  setInterval(() => { if (Math.random() < 0.6) launch(); }, 7000);
-})();
-
-// ===== ГИРЛЯНДА ВОКРУГ ЛОГОТИПА =====
-(function () {
-  const wrap = document.querySelector('.garland-wrap');
-  const svg = wrap.querySelector('.garland-wire');
-  const path = svg.querySelector('.wire-path');
-  const layer = wrap.querySelector('.garland-layer');
-  const colors = ['#ff4d4d', '#ffd24d', '#4dff88', '#4db8ff', '#ff9f43', '#ff6bd6', '#ffe94d'];
-  const count = 14;
-  const len = path.getTotalLength();
-  const w = svg.viewBox.baseVal.width;
-  const h = svg.viewBox.baseVal.height;
-  for (let i = 1; i <= count; i++) {
-    const p = path.getPointAtLength(len * i / (count + 1));
-    const bulb = document.createElement('span');
-    bulb.className = 'garland-bulb';
-    bulb.style.left = (p.x / w * 100) + '%';
-    bulb.style.top = (p.y / h * 100) + '%';
-    const c = colors[i % colors.length];
-    bulb.style.background = `radial-gradient(circle at 35% 30%, #fff 0%, ${c} 65%)`;
-    bulb.style.color = c;
-    bulb.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
-    bulb.style.animationDuration = (1.3 + Math.random() * 1.4).toFixed(2) + 's';
-    layer.appendChild(bulb);
-  }
-})();
-
-// ===== МОДАЛКИ =====
-(function () {
-  document.getElementById('open-login').addEventListener('click', function (e) {
-    e.preventDefault();
-    document.getElementById('login-modal').style.display = 'block';
-  });
-  document.getElementById('open-register').addEventListener('click', function (e) {
-    e.preventDefault();
-    document.getElementById('register-modal').style.display = 'block';
-  });
-  document.querySelectorAll('.close-modal').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.getElementById(btn.dataset.close).style.display = 'none';
-    });
-  });
-  window.addEventListener('click', function (e) {
-    if (e.target.classList.contains('modal')) e.target.style.display = 'none';
-  });
-})();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
