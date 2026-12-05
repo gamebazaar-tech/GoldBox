@@ -17,7 +17,7 @@ const db = firebase.firestore();
 const loginBtn = document.getElementById('login-btn');
 const registerBtn = document.getElementById('register-btn');
 const logoutBtn = document.getElementById('logout-btn');
-const authButtons = document.getElementById('auth-buttons');
+const authButtons = document.getElementById('auth-buttons'); // <-- теперь есть!
 const userInfo = document.getElementById('user-info');
 const userBalance = document.getElementById('user-balance');
 const casesList = document.getElementById('cases-list');
@@ -60,7 +60,7 @@ function renderCases() {
 }
 
 // Модалка входа / регистрации
-loginBtn.addEventListener('click', () => {
+if (loginBtn) loginBtn.addEventListener('click', () => {
   isLoginMode = true;
   modalTitle.textContent = 'Вход';
   authSubmit.textContent = 'Войти';
@@ -68,7 +68,7 @@ loginBtn.addEventListener('click', () => {
   authModal.style.display = 'flex';
 });
 
-registerBtn.addEventListener('click', () => {
+if (registerBtn) registerBtn.addEventListener('click', () => {
   isLoginMode = false;
   modalTitle.textContent = 'Регистрация';
   authSubmit.textContent = 'Зарегистрироваться';
@@ -84,18 +84,18 @@ document.getElementById('register-big-btn')?.addEventListener('click', () => {
   authModal.style.display = 'flex';
 });
 
-closeModal.addEventListener('click', () => {
+if (closeModal) closeModal.addEventListener('click', () => {
   authModal.style.display = 'none';
 });
 
-authModal.addEventListener('click', (e) => {
+if (authModal) authModal.addEventListener('click', (e) => {
   if (e.target === authModal) {
     authModal.style.display = 'none';
   }
 });
 
 // Регистрация и Вход
-authSubmit.addEventListener('click', async () => {
+if (authSubmit) authSubmit.addEventListener('click', async () => {
   const email = authEmail.value.trim();
   const password = authPassword.value.trim();
 
@@ -140,32 +140,32 @@ authSubmit.addEventListener('click', async () => {
       authError.textContent = 'Ошибка: ' + error.message;
     }
   } finally {
-    authSubmit.disabled = false;
-    authSubmit.textContent = isLoginMode ? 'Войти' : 'Зарегистрироваться';
+    if (authSubmit) {
+      authSubmit.disabled = false;
+      authSubmit.textContent = isLoginMode ? 'Войти' : 'Зарегистрироваться';
+    }
   }
 });
 
 // Выход
-if (logoutBtn) {
-  logoutBtn.addEventListener('click', () => {
-    auth.signOut();
-  });
-}
+if (logoutBtn) logoutBtn.addEventListener('click', () => {
+  auth.signOut();
+});
 
 // Обновление UI под статус входа
 async function updateUIForAuthState(user) {
   if (user) {
     currentUser = user;
     document.body.classList.add('logged-in');
-    authButtons.style.display = 'none';
-    userInfo.style.display = 'flex';
+    if (authButtons) authButtons.style.display = 'none';
+    if (userInfo) userInfo.style.display = 'flex';
 
     try {
       const userDoc = await db.collection('users').doc(user.uid).get();
       if (userDoc.exists) {
         const data = userDoc.data();
         currentBalance = data.balance || 0;
-        userBalance.textContent = `Баланс: ${currentBalance} G`;
+        if (userBalance) userBalance.textContent = `Баланс: ${currentBalance} G`;
       } else {
         await db.collection('users').doc(user.uid).set({
           email: user.email,
@@ -174,11 +174,11 @@ async function updateUIForAuthState(user) {
           createdAt: new Date()
         });
         currentBalance = 0;
-        userBalance.textContent = 'Баланс: 0 G';
+        if (userBalance) userBalance.textContent = 'Баланс: 0 G';
       }
     } catch (err) {
       console.error(err);
-      userBalance.textContent = 'Баланс: —';
+      if (userBalance) userBalance.textContent = 'Баланс: —';
     }
 
     renderCases();
@@ -186,8 +186,8 @@ async function updateUIForAuthState(user) {
   } else {
     currentUser = null;
     document.body.classList.remove('logged-in');
-    authButtons.style.display = 'flex';
-    userInfo.style.display = 'none';
+    if (authButtons) authButtons.style.display = 'flex';
+    if (userInfo) userInfo.style.display = 'none';
     if (casesList) casesList.innerHTML = '';
   }
 }
