@@ -1,76 +1,84 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GoldBox - Космический сайт</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoldBox - Космический сайт</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stars-bg"></div>
-<div id="moon"></div>
 
-<div class="site-layer">
-  <!-- HEADER -->
-  <header class="header">
-    <a href="#" class="logo">
-      <span class="logo-icon">GB</span>
-      <span class="logo-wrap"><span class="garland" id="garland"></span>GB GoldBox</span>
-    </a>
-    <nav class="nav">
-      <a href="#" class="btn-link" id="open-login">Вход</a>
-      <a href="#" class="btn-link" id="open-register">Регистрация</a>
-      <span class="user-chip" id="user-chip" style="display:none"></span>
-      <a href="#" class="btn-link btn-logout" id="logout-btn" style="display:none">Выйти</a>
-    </nav>
-  </header>
+  <!-- Космический фон -->
+  <div id="stars-bg"></div>
+  <div id="moon"></div>
 
-  <!-- MAIN -->
-  <main class="hero">
-    <div class="welcome-block">
-      <h1>Добро пожаловать в GoldBox!</h1>
-      <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
-      <button class="primary-btn" id="participate-btn">Участвовать</button>
+  <div class="site-layer">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#" class="logo">
+        <span class="garland-wrap">
+          <span class="logo-icon">GB</span>
+          <span class="logo-text">GB GoldBox</span>
+          <span class="garland" id="garland"></span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#" class="btn-link" id="open-login">Вход</a>
+        <a href="#" class="btn-link" id="open-register">Регистрация</a>
+        <span class="user-chip" id="user-chip" style="display:none"></span>
+        <a href="#" class="btn-link" id="logout-btn" style="display:none">Выйти</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="welcome-block">
+        <h1>Добро пожаловать в GoldBox!</h1>
+        <p>Розыгрыши, раздачи и заработок игровой валюты.</p>
+        <button class="primary-btn" id="participate-btn">Участвовать</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">© 2026 GoldBox</footer>
+
+  </div>
+
+  <!-- МОДАЛКА: РЕГИСТРАЦИЯ -->
+  <div class="modal" id="register-modal">
+    <div class="modal-content">
+      <button class="close-modal">×</button>
+      <h3>Регистрация на GoldBox</h3>
+      <form id="register-form">
+        <input type="email" id="reg-email" placeholder="E-mail" required>
+        <input type="password" id="reg-password" placeholder="Пароль (мин. 6 символов)" required>
+        <input type="password" id="reg-password2" placeholder="Повторите пароль" required>
+        <div class="form-error" id="reg-error"></div>
+        <button type="submit" class="primary-btn">Зарегистрироваться</button>
+      </form>
     </div>
-  </main>
-
-  <footer class="footer">© 2026 GoldBox</footer>
-</div>
-
-<!-- МОДАЛКА: РЕГИСТРАЦИЯ -->
-<div class="modal" id="register-modal">
-  <div class="modal-content">
-    <span class="close-modal" data-close>&times;</span>
-    <h3>Регистрация на GoldBox</h3>
-    <form id="register-form" autocomplete="on">
-      <input type="email" id="reg-email" name="email" placeholder="E-mail" required>
-      <input type="password" id="reg-password" name="password" placeholder="Пароль (минимум 6 символов)" required>
-      <input type="password" id="reg-password2" name="password2" placeholder="Повторите пароль" required>
-      <div class="error-message" id="reg-error"></div>
-      <button type="submit">Зарегистрироваться</button>
-    </form>
   </div>
-</div>
 
-<!-- МОДАЛКА: ВХОД -->
-<div class="modal" id="login-modal">
-  <div class="modal-content">
-    <span class="close-modal" data-close>&times;</span>
-    <h3>Вход</h3>
-    <form id="login-form" autocomplete="on">
-      <input type="email" id="login-email" name="email" placeholder="E-mail" required>
-      <input type="password" id="login-password" name="password" placeholder="Пароль" required>
-      <div class="error-message" id="login-error"></div>
-      <button type="submit">Войти</button>
-    </form>
+  <!-- МОДАЛКА: ВХОД -->
+  <div class="modal" id="login-modal">
+    <div class="modal-content">
+      <button class="close-modal">×</button>
+      <h3>Вход</h3>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="E-mail" required>
+        <input type="password" id="login-password" placeholder="Пароль" required>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="primary-btn">Войти</button>
+      </form>
+    </div>
   </div>
-</div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="app.js"></script>
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

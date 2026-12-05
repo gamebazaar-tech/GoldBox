@@ -61,6 +61,7 @@ body {
     pointer-events: none;
     opacity: 0.5;
     overflow: hidden;
+    /* сфера: блик на солнечной стороне, спад в тень */
     background:
         radial-gradient(circle at 38% 32%,
             #ececf2 0%,
@@ -69,9 +70,9 @@ body {
             #6b6b78 82%,
             #41414d 100%);
     box-shadow:
-        inset -50px -60px 130px rgba(0, 0, 0, 0.9),
-        inset 14px 16px 50px rgba(255, 255, 255, 0.18),
-        0 0 150px rgba(190, 190, 235, 0.3);
+        inset -50px -60px 130px rgba(0, 0, 0, 0.9),   /* ночная сторона */
+        inset 14px 16px 50px rgba(255, 255, 255, 0.18), /* блик */
+        0 0 150px rgba(190, 190, 235, 0.3);            /* холодное сияние */
     animation: moon-drift 180s ease-in-out infinite alternate;
 }
 
@@ -82,11 +83,14 @@ body {
     inset: 0;
     border-radius: 50%;
     background:
+        /* терминатор: плавный переход в тень */
         linear-gradient(115deg, transparent 52%, rgba(0, 0, 0, 0.45) 74%, rgba(0, 0, 0, 0.8) 92%),
+        /* тёмные «моря» — крупные пятна, как на настоящей Луне */
         radial-gradient(ellipse 26% 20% at 32% 38%, rgba(20, 20, 40, 0.35) 0%, rgba(20, 20, 40, 0.35) 60%, transparent 75%),
         radial-gradient(ellipse 18% 14% at 52% 24%, rgba(20, 20, 40, 0.3) 0%, rgba(20, 20, 40, 0.3) 55%, transparent 75%),
         radial-gradient(ellipse 22% 16% at 58% 58%, rgba(20, 20, 40, 0.32) 0%, rgba(20, 20, 40, 0.32) 55%, transparent 75%),
         radial-gradient(ellipse 14% 11% at 24% 62%, rgba(20, 20, 40, 0.28) 0%, rgba(20, 20, 40, 0.28) 55%, transparent 75%),
+        /* кратеры: светлая кромка + тёмное дно */
         radial-gradient(circle 4.5% at 30% 26%, rgba(255,255,255,0.5) 0 1.2%, rgba(0,0,0,0.45) 1.6% 4.2%, transparent 5%),
         radial-gradient(circle 3% at 48% 42%, rgba(255,255,255,0.45) 0 1%, rgba(0,0,0,0.4) 1.4% 3%, transparent 3.6%),
         radial-gradient(circle 5.5% at 42% 60%, rgba(255,255,255,0.4) 0 1.5%, rgba(0,0,0,0.42) 2% 5%, transparent 6%),
@@ -95,7 +99,7 @@ body {
         radial-gradient(circle 2% at 58% 34%, rgba(255,255,255,0.4) 0 0.7%, rgba(0,0,0,0.35) 1.1% 2%, transparent 2.6%);
 }
 
-/* Зернистая текстура поверхности */
+/* Зернистая текстура поверхности (мелкий «лунный шум») */
 #moon::after {
     content: '';
     position: absolute;
@@ -166,8 +170,7 @@ body {
 }
 
 @keyframes fly {
-    from { transform: translateX(0) scale(var(--scale, 1)); }
-    to   { transform: translateX(-120vw) scale(var(--scale, 1)); }
+    to { transform: translateX(-120vw) scale(var(--sc-scale, 1)); }
 }
 
 /* ===== САЙТ ПОВЕРХ ФОНА ===== */
@@ -187,10 +190,17 @@ body {
 .logo {
     text-decoration: none;
     color: #fff;
-    display: flex;
+}
+
+/* Обёртка под гирлянду */
+.garland-wrap {
+    position: relative;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
+    padding: 12px 16px 10px;
 }
+
 .logo-icon {
     width: 40px;
     height: 40px;
@@ -200,87 +210,90 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 0 15px #ff6b00;
+    font-weight: bold;
+    font-size: 15px;
 }
 
-/* Надпись + гирлянда */
-.logo-wrap {
-    position: relative;
-    display: inline-block;
+.logo-text {
     font-size: 24px;
     font-weight: bold;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    padding: 2px 4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-.garland {
-    position: absolute;
-    pointer-events: none;
-    z-index: 5;
-}
-.garland svg {
+/* ===== ГИРЛЯНДА ===== */
+.garland-wire {
     position: absolute;
     left: 0;
-    top: 0;
+    top: -16px;
+    width: 100%;
+    height: 70px;
+    pointer-events: none;
     overflow: visible;
+    z-index: 3;
 }
 
-.garland-cap {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff0c0, #e8c15a);
-    box-shadow: 0 0 6px rgba(255, 215, 120, 0.8);
+.wire-path {
+    fill: none;
+    stroke: #55555f;
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
 }
 
-.bulb {
+.garland-layer {
     position: absolute;
-    width: 7px;
-    height: 11px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0 10%, currentColor 65%);
-    box-shadow: 0 0 8px 2px currentColor;
-    animation: bulb-glow var(--dur, 1.8s) ease-in-out infinite;
+    left: 0;
+    top: -16px;
+    width: 100%;
+    height: 70px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.garland-bulb {
+    position: absolute;
+    width: 10px;
+    height: 13px;
+    border-radius: 50% 50% 46% 46%;
+    transform: translate(-50%, -60%);
+    animation: bulb-glow var(--bulb-dur, 1.6s) ease-in-out infinite;
+    animation-delay: var(--bulb-delay, 0s);
+}
+
+/* цоколь лампочки */
+.garland-bulb::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #8a8a94;
+    border-radius: 2px;
+    transform: translateX(-50%);
 }
 
 @keyframes bulb-glow {
-    0%, 100% { opacity: 0.55; filter: brightness(0.8); }
-    50%      { opacity: 1; filter: brightness(1.6); }
+    0%, 100% { opacity: 0.4; filter: brightness(0.9); }
+    50%      { opacity: 1;  filter: brightness(1.5) drop-shadow(0 0 6px currentColor); }
 }
 
 .nav .btn-link {
     margin-left: 20px;
     padding: 8px 20px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 25px;
     color: #fff;
     text-decoration: none;
     transition: all 0.3s ease;
+    display: inline-block;
 }
+
 .nav .btn-link:hover {
     background: #ff6b00;
     transform: scale(1.05);
     box-shadow: 0 0 20px #ff6b00;
-}
-
-/* Плашка вошедшего пользователя */
-.user-chip {
-    margin-left: 20px;
-    padding: 8px 16px;
-    border-radius: 25px;
-    background: rgba(255, 107, 0, 0.15);
-    border: 1px solid rgba(255, 107, 0, 0.5);
-    font-size: 14px;
-    max-width: 230px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    display: inline-block;
-    vertical-align: middle;
-}
-.btn-logout {
-    cursor: pointer;
 }
 
 .hero {
@@ -296,8 +309,9 @@ body {
 .welcome-block h1 {
     font-size: 4em;
     margin-bottom: 20px;
-    text-shadow: 0 0 20px rgba(255,107,0,0.6);
+    text-shadow: 0 0 20px rgba(255, 107, 0, 0.6);
 }
+
 .welcome-block p {
     font-size: 1.2em;
     max-width: 600px;
@@ -312,13 +326,15 @@ body {
     border-radius: 50px;
     color: white;
     font-size: 1.2em;
+    font-family: inherit;
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
-    box-shadow: 0 5px 15px rgba(255,107,0,0.4);
+    box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
 }
+
 .primary-btn:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(255,107,0,0.6);
+    box-shadow: 0 10px 25px rgba(255, 107, 0, 0.6);
 }
 
 .footer {
@@ -335,28 +351,26 @@ body {
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.8);
+    background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
 }
-.modal.show {
-    display: block;
-}
+
 .modal-content {
-    background: rgba(20,20,30,0.95);
+    background: rgba(20, 20, 30, 0.95);
     margin: 10% auto;
     padding: 30px;
     border-radius: 20px;
     width: 80%;
     max-width: 400px;
     position: relative;
-    border: 1px solid rgba(255,107,0,0.3);
-    box-shadow: 0 0 30px rgba(255,107,0,0.2);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 107, 0, 0.2);
 }
+
 .modal-content h3 {
     margin-bottom: 15px;
-    color: #ff9f43;
-    text-align: center;
 }
+
 .close-modal {
     position: absolute;
     top: 10px;
@@ -366,9 +380,11 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+
 .close-modal:hover {
     color: #ff6b00;
 }
+
 .modal form input {
     width: 100%;
     padding: 12px;
@@ -380,10 +396,7 @@ body {
     outline: none;
     font-family: inherit;
 }
-.modal form input:focus {
-    border-color: #ff6b00;
-    box-shadow: 0 0 8px rgba(255,107,0,0.4);
-}
+
 .modal form button {
     width: 100%;
     padding: 12px;
@@ -395,14 +408,26 @@ body {
     font-family: inherit;
     cursor: pointer;
     margin-top: 10px;
-    transition: background 0.3s, transform 0.2s;
 }
-.modal form button:hover {
-    background: #ff9f43;
-    transform: scale(1.02);
-}
+
 .error-message {
     color: #ff7b7b;
     font-size: 0.9em;
     min-height: 18px;
+}
+
+/* На мобильных луна чуть меньше, чтобы не занимала всё */
+@media (max-width: 768px) {
+    #moon {
+        width: 55vh;
+        height: 55vh;
+        opacity: 0.4;
+    }
+    .welcome-block h1 {
+        font-size: 2.4em;
+    }
+    .garland-bulb {
+        width: 7px;
+        height: 9px;
+    }
 }

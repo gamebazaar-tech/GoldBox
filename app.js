@@ -1,25 +1,28 @@
 /* ============================================================
-   FIREBASE КОНФИГ — ВСТАВЬТЕ СВОЙ
+   FIREBASE КОНФИГ — ваш проект goldbox-6e53b.
+   Осталось вставить apiKey и appId:
    Консоль Firebase -> Настройки проекта -> Общие ->
    Ваши приложения -> Web-app -> firebaseConfig
 ============================================================ */
 const firebaseConfig = {
   apiKey: "ВСТАВЬТЕ_СВОЙ_API_KEY",
-  authDomain: "вставьте-проект.firebaseapp.com",
-  projectId: "вставьте-проект",
-  storageBucket: "вставьте-проект.appspot.com",
+  authDomain: "goldbox-6e53b.firebaseapp.com",
+  databaseURL: "https://goldbox-6e53b-default-rtdb.firebaseio.com",
+  projectId: "goldbox-6e53b",
+  storageBucket: "goldbox-6e53b.appspot.com",
   messagingSenderId: "000000000000",
   appId: "ВСТАВЬТЕ_СВОЙ_APP_ID"
 };
 
 const configNotSet = Object.values(firebaseConfig).some(v => /ВСТАВЬТЕ|вставьте/.test(v));
 if (configNotSet) {
-  console.warn("Firebase не настроен: вставьте свой firebaseConfig в начало app.js. Кнопки входа/регистрации пока будут работать только с сообщением об ошибке.");
-}
-
-if (!configNotSet) {
+  console.warn("Firebase не настроен: вставьте apiKey и appId в начало app.js.");
+} else {
   firebase.initializeApp(firebaseConfig);
 }
+
+const auth = firebase.auth ? firebase.auth() : null;
+const db   = (!configNotSet && firebase.database) ? firebase.database() : null;
 
 /* ===== МОДАЛКИ ===== */
 const registerModal = document.getElementById('register-modal');
@@ -78,12 +81,22 @@ registerForm.addEventListener('submit', e => {
   const pass2 = document.getElementById('reg-password2').value;
 
   if (pass !== pass2) { errEl.textContent = 'Пароли не совпадают.'; return; }
+  if (!auth) { errEl.textContent = 'Firebase не настроен — вставьте apiKey и appId в app.js.'; return; }
 
   auth.createUserWithEmailAndPassword(email, pass)
+    .then(cred => {
+      // Профиль игрока в базе данных: users/<uid>
+      if (db) {
+        return db.ref('users/' + cred.user.uid).set({
+          email: email,
+          createdAt: new Date().toISOString(),
+          balance: 0
+        });
+      }
+    })
     .then(() => {
       closeModal(registerModal);
       registerForm.reset();
-      // пользователь уже вошёл: дальше сработает onAuthStateChanged
     })
     .catch(err => { errEl.textContent = authErrorText(err); });
 });
@@ -94,6 +107,8 @@ loginForm.addEventListener('submit', e => {
   e.preventDefault();
   const errEl = document.getElementById('login-error');
   errEl.textContent = '';
+
+  if (!auth) { errEl.textContent = 'Firebase не настроен — вставьте apiKey и appId в app.js.'; return; }
 
   const email = document.getElementById('login-email').value.trim();
   const pass  = document.getElementById('login-password').value;
@@ -129,7 +144,7 @@ function updateAuthUI(user) {
   }
 }
 
-if (!configNotSet) {
+if (auth) {
   auth.onAuthStateChanged(updateAuthUI);
 } else {
   updateAuthUI(null);
@@ -137,12 +152,19 @@ if (!configNotSet) {
 
 logoutBtn.addEventListener('click', e => {
   e.preventDefault();
-  if (!configNotSet) auth.signOut();
+  if (auth) auth.signOut();
 });
 
 document.getElementById('participate-btn').addEventListener('click', () => {
-  if (!configNotSet && auth.currentUser) {
-    alert('Вы в игре! Скоро здесь появятся розыгрыши.');
+  if (auth && auth.currentUser) {
+    // Читаем баланс из базы — проверка, что связь с БД работает
+    if (db) {
+      db.ref('users/' + auth.currentUser.uid + '/balance').once('value')
+        .then(snap => alert('Вы в игре! Ваш баланс: ' + (snap.val() ?? 0) + '. Скоро здесь появятся розыгрыши.'))
+        .catch(() => alert('Вы в игре! Скоро здесь появятся розыгрыши.'));
+    } else {
+      alert('Вы в игре! Скоро здесь появятся розыгрыши.');
+    }
   } else {
     openModal(loginModal);
   }
@@ -158,92 +180,48 @@ const STARS_COUNT = 180;
 for (let i = 0; i < STARS_COUNT; i++) {
   const star = document.createElement('span');
   star.className = 'star' + (Math.random() < 0.2 ? ' star-bright' : '');
-  const size = 1 + Math.random() * 2.2;
+  const size = 1 + Math.random() * 2;
   star.style.width = size + 'px';
   star.style.height = size + 'px';
   star.style.left = Math.random() * 100 + '%';
   star.style.top = Math.random() * 100 + '%';
-  star.style.setProperty('--twinkle-duration', (2 + Math.random() * 4).toFixed(2) + 's');
-  star.style.setProperty('--twinkle-delay', (Math.random() * 4).toFixed(2) + 's');
-  star.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+  star.style.setProperty('--twinkle-duration', (2 + Math.random() * 4) + 's');
+  star.style.setProperty('--twinkle-delay', Math.random() * 5 + 's');
   starsBg.appendChild(star);
+}
+
+/* Гирлянда вокруг логотипа: провод + лампочки */
+const garland = document.getElementById('garland');
+const BULB_COLORS = ['#ff4d4d', '#ffd24d', '#4dff88', '#4dc3ff', '#b84dff', '#ff8a4d', '#ff4da6'];
+const bulbCount = 14;
+for (let i = 0; i < bulbCount; i++) {
+  const bulb = document.createElement('span');
+  bulb.className = 'garland-bulb';
+  const t = i / (bulbCount - 1);
+  // Волнистый провод: лампочки сидят на синусоиде
+  const x = 4 + t * 92;
+  const y = 4 + Math.sin(t * Math.PI * 3) * 8 + 8;
+  bulb.style.left = x + '%';
+  bulb.style.top = y + 'px';
+  bulb.style.background = BULB_COLORS[i % BULB_COLORS.length];
+  bulb.style.setProperty('--bulb-color', BULB_COLORS[i % BULB_COLORS.length]);
+  bulb.style.setProperty('--bulb-delay', (Math.random() * 2).toFixed(2) + 's');
+  bulb.style.setProperty('--bulb-duration', (1.2 + Math.random() * 1.4).toFixed(2) + 's');
+  garland.appendChild(bulb);
 }
 
 /* Космические аппараты */
 function spawnSpacecraft() {
   const sc = document.createElement('div');
   sc.className = 'spacecraft';
-  const scale = 0.5 + Math.random() * 0.9;      // «удалённость»
-  const duration = 14 / scale + Math.random() * 6;
-  sc.style.top = Math.random() * 80 + 'vh';
-  sc.style.setProperty('--scale', scale.toFixed(2));
-  sc.style.animationDuration = duration.toFixed(1) + 's';
-  sc.addEventListener('animationend', () => sc.remove());
-  document.body.appendChild(sc);
-
-  setTimeout(spawnSpacecraft, 4000 + Math.random() * 5000);
+  const scale = 0.5 + Math.random() * 0.8;              // «удалённость»
+  const duration = 18 + Math.random() * 20;             // время полёта
+  sc.style.top = Math.random() * 70 + '%';
+  sc.style.transform = `scale(${scale})`;
+  sc.style.animationDuration = duration + 's';
+  starsBg.appendChild(sc);
+  setTimeout(() => sc.remove(), duration * 1000 + 2000);
 }
-setTimeout(spawnSpacecraft, 800);
-
-/* Гирлянда вокруг "GB GoldBox" */
-function buildGarland() {
-  const wrap = document.querySelector('.logo-wrap');
-  const garland = document.getElementById('garland');
-  if (!wrap || !garland) return;
-
-  const w = wrap.offsetWidth || 160;
-  const h = wrap.offsetHeight || 30;
-  const PW = 4, PH = 4;
-  const gw = w + PW * 2, gh = h + PH * 2;
-  garland.style.left = -PW + 'px';
-  garland.style.top = -PH + 'px';
-  garland.style.width = gw + 'px';
-  garland.style.height = gh + 'px';
-
-  const points = [];
-  for (let i = 0; i <= 48; i++) {
-    const t = i / 48;
-    points.push([
-      PW + t * w,
-      PH + h / 2 + Math.sin(t * Math.PI * 2) * (h * 0.45)
-    ]);
-  }
-  const d = 'M ' + points.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('width', gw);
-  svg.setAttribute('height', gh);
-  svg.innerHTML =
-    '<defs><linearGradient id="wire-grad" x1="0" y1="0" x2="1" y2="0">' +
-    '<stop offset="0" stop-color="#c9a24d"/>' +
-    '<stop offset="0.5" stop-color="#f5d67a"/>' +
-    '<stop offset="1" stop-color="#c9a24d"/>' +
-    '</linearGradient></defs>' +
-    '<path d="' + d + '" fill="none" stroke="url(#wire-grad)" stroke-width="1.6" stroke-linecap="round"/>';
-  garland.appendChild(svg);
-
-  [points[0], points[points.length - 1]].forEach(p => {
-    const cap = document.createElement('span');
-    cap.className = 'garland-cap';
-    cap.style.left = (p[0] - 4) + 'px';
-    cap.style.top = (p[1] - 4) + 'px';
-    garland.appendChild(cap);
-  });
-
-  const colors = ['#ff4d4d', '#ffd24d', '#4da3ff', '#4dff88', '#ff9a3d', '#ff7ad9'];
-  const count = 14;
-  for (let i = 0; i < count; i++) {
-    const t = i / (count - 1);
-    const [x, y] = points[Math.round(t * 48)];
-    const bulb = document.createElement('span');
-    bulb.className = 'bulb';
-    bulb.style.color = colors[i % colors.length];
-    bulb.style.left = (x - 4) + 'px';
-    bulb.style.top = (y - 3) + 'px';
-    bulb.style.setProperty('--dur', (1.4 + (i % 5) * 0.35) + 's');
-    bulb.style.animationDelay = (i * 0.22).toFixed(2) + 's';
-    garland.appendChild(bulb);
-  }
-}
-window.addEventListener('load', buildGarland);
+spawnSpacecraft();
+setTimeout(spawnSpacecraft, 3000);
+setInterval(() => Math.random() < 0.5 && spawnSpacecraft(), 4000);
