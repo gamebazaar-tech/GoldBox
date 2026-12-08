@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Box — Главная</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="main">
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <a href="main.html" class="logo-link logo-inbar">
+      <div class="logo-text">GB GoldBox</div>
+      <div class="tagline">Мечты сбываются!</div>
+    </a>
+
+    <nav class="nav">
+      <a href="main.html" class="nav-btn active">Главная</a>
+      <a href="case.html" class="nav-btn">Кейсы</a>
+    </nav>
+
+    <div class="user-actions">
+      <div class="balance-box" id="balance-box">
+        <span>G</span>
+        <span id="balance-value">0</span>
+      </div>
+
+      <div class="burger-menu" id="burger-btn">
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdown-menu"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Добро пожаловать в Gold Box!</h1>
+
+    <!-- Карусель новостей -->
+    <div class="news-carousel" id="news-carousel">
+      <div class="news-track" id="news-track">
+        <div class="news-slide">
+          <div class="news-card">
+            <div class="news-date">07.12.2026</div>
+            <div class="news-title">🎉 Открытие проекта</div>
+            <div class="news-text">GoldBox официально открыт! Первым игрокам — приятные цены на кейсы и щедрые шансы на легендарки.</div>
+          </div>
+        </div>
+        <div class="news-slide">
+          <div class="news-card">
+            <div class="news-date">07.12.2026</div>
+            <div class="news-title">❄️ Зимнее обновление</div>
+            <div class="news-text">Встречайте зимнюю тему сайта: звёздное небо, мерцание и праздничное настроение. Впереди — снежные кейсы!</div>
+          </div>
+        </div>
+        <div class="news-slide">
+          <div class="news-card">
+            <div class="news-date">07.12.2026</div>
+            <div class="news-title">💥 Новая категория Classic</div>
+            <div class="news-text">Шесть кейсов уже в продаже: Sharp, Scorpion, Revenge, Empire, Rival и Fable. Открывай — забирай скины!</div>
+          </div>
+        </div>
+      </div>
+      <div class="news-dots" id="news-dots"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Кейсы уже ждут тебя</div>
+      <p style="color:var(--text-muted); margin-top:12px;">
+        Заходи в раздел кейсов, крути рулетку и собирай инвентарь.
+        Легендарки светят золотом и играют фанфары! 🔥
+      </p>
+      <button class="btn-big" onclick="window.location.href='case.html'">Перейти к кейсам</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Карусель новостей
+    var track = document.getElementById('news-track');
+    var dotsBox = document.getElementById('news-dots');
+    var slideCount = track.children.length;
+    var currentSlide = 0;
+
+    for (var i = 0; i < slideCount; i++) {
+      (function (idx) {
+        var dot = document.createElement('button');
+        dot.className = 'news-dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', function () { goToSlide(idx); });
+        dotsBox.appendChild(dot);
+      })(i);
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      var dots = dotsBox.children;
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].classList.toggle('active', d === idx);
+      }
+    }
+
+    setInterval(function () {
+      goToSlide((currentSlide + 1) % slideCount);
+    }, 6000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Box — Кейсы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="case">
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <a href="main.html" class="logo-link logo-inbar">
+      <div class="logo-text">GB GoldBox</div>
+      <div class="tagline">Мечты сбываются!</div>
+    </a>
+
+    <nav class="nav">
+      <a href="main.html" class="nav-btn">Главная</a>
+      <a href="case.html" class="nav-btn active">Кейсы</a>
+    </nav>
+
+    <div class="user-actions">
+      <div class="balance-box" id="balance-box">
+        <span>G</span>
+        <span id="balance-value">0</span>
+      </div>
+
+      <div class="burger-menu" id="burger-btn">
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdown-menu"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="category-head">
+      <div class="category-badge">GB</div>
+      <div class="category-title">Classic</div>
+    </div>
+
+    <div class="cases-grid" id="cases-grid"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Рисуем кейсы из общего списка CASES (лежит в script.js)
+    var grid = document.getElementById('cases-grid');
+    CASES.forEach(function (c) {
+      var card = document.createElement('div');
+      card.className = 'case-card';
+      card.style.setProperty('--case-color', c.color);
+      card.style.setProperty('--case-glow', c.glow);
+      card.innerHTML =
+        '<div class="case-visual">' +
+          '<div class="case-sparks"></div>' +
+          '<div class="case-beam"></div>' +
+          '<div class="case-art">' + c.icon + '</div>' +
+          '<div class="case-lid"><span class="case-lid-label">' + c.name + '</span></div>' +
+          '<div class="case-box"><span class="case-emblem">GB</span></div>' +
+        '</div>' +
+        '<div class="case-title">' + c.name + '</div>' +
+        '<div class="case-price"><span class="g">G</span> ' + c.price + '</div>';
+      card.addEventListener('click', function () {
+        window.location.href = 'case-open.html#' + c.id;
+      });
+      grid.appendChild(card);
+    });
+
+    refreshBalanceOnPage(getCurrentUser());
+  </script>
+</body>
+</html>

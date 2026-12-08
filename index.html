@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Box — Вход</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+  <div class="stars"></div>
+
+  <div class="auth-container">
+    <a href="index.html" class="logo-link">
+      <div class="logo-text">GB GoldBox</div>
+      <div class="tagline">Мечты сбываются!</div>
+    </a>
+
+    <!-- Форма входа -->
+    <form id="login-form">
+      <h2>Вход</h2>
+      <div class="form-group">
+        <label for="login-email">Почта</label>
+        <input type="email" id="login-email" placeholder="Твоя почта" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Пароль</label>
+        <input type="password" id="login-password" placeholder="Твой пароль" required>
+      </div>
+      <button type="submit">Войти</button>
+      <div class="toggle-link">
+        Нет аккаунта? <a id="show-register">Зарегистрироваться</a>
+      </div>
+      <div class="message" id="login-message"></div>
+    </form>
+
+    <!-- Форма регистрации -->
+    <form id="register-form" style="display:none">
+      <h2>Регистрация</h2>
+      <div class="form-group">
+        <label for="reg-nickname">Никнейм</label>
+        <input type="text" id="reg-nickname" placeholder="Придумай ник" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Почта</label>
+        <input type="email" id="reg-email" placeholder="Твоя почта" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Пароль</label>
+        <input type="password" id="reg-password" placeholder="Минимум 4 символа" required>
+      </div>
+      <button type="submit">Создать аккаунт</button>
+      <div class="toggle-link">
+        Уже есть аккаунт? <a id="show-login">Войти</a>
+      </div>
+      <div class="message" id="register-message"></div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

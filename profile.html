@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Box — Профиль</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <a href="main.html" class="logo-link logo-inbar">
+      <div class="logo-text">GB GoldBox</div>
+      <div class="tagline">Мечты сбываются!</div>
+    </a>
+
+    <nav class="nav">
+      <a href="main.html" class="nav-btn">Главная</a>
+      <a href="case.html" class="nav-btn">Кейсы</a>
+    </nav>
+
+    <div class="user-actions">
+      <div class="balance-box" id="balance-box">
+        <span>G</span>
+        <span id="balance-value">0</span>
+      </div>
+
+      <div class="burger-menu" id="burger-btn">
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdown-menu"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-center-wrapper">
+
+      <!-- Карточка профиля -->
+      <div class="profile-card">
+        <div class="profile-avatar-wrapper">
+          <span style="font-size:3.4rem;">👤</span>
+        </div>
+
+        <button class="btn-small" onclick="alert('Функция смены фото в разработке')">Сменить фото</button>
+
+        <div class="profile-name-row">
+          <span class="profile-nickname" id="user-name-display"></span>
+        </div>
+        <p class="profile-email" id="user-email-display"></p>
+        <p class="profile-balance">Баланс: G <span id="profile-balance-value">0</span></p>
+
+        <div class="nickname-input-wrapper">
+          <label for="new-nickname">Сменить никнейм</label>
+          <input type="text" id="new-nickname" placeholder="Введите новый ник">
+        </div>
+
+        <button class="save-btn" id="btn-save-nick">Сохранить</button>
+        <div class="message" id="profile-message"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

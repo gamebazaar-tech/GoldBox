@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Box — Открытие кейса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="case-open">
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <a href="main.html" class="logo-link logo-inbar">
+      <div class="logo-text">GB GoldBox</div>
+      <div class="tagline">Мечты сбываются!</div>
+    </a>
+
+    <nav class="nav">
+      <a href="main.html" class="nav-btn">Главная</a>
+      <a href="case.html" class="nav-btn active">Кейсы</a>
+    </nav>
+
+    <div class="user-actions">
+      <div class="balance-box" id="balance-box">
+        <span>G</span>
+        <span id="balance-value">0</span>
+      </div>
+
+      <div class="burger-menu" id="burger-btn">
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+        <div class="burger-line"></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdown-menu"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 id="case-title">Кейс</h1>
+
+    <div class="roulette-wrap">
+      <div class="roulette-marker"></div>
+      <div class="roulette" id="roulette">
+        <div class="roulette-strip" id="roulette-strip"></div>
+      </div>
+    </div>
+
+    <button class="btn-big" id="btn-open">Открыть кейс</button>
+    <div class="case-hint" id="case-hint"></div>
+
+    <div class="section">
+      <div class="section-title">Содержимое и шансы</div>
+      <div class="items-grid" id="items-grid"></div>
+    </div>
+  </div>
+
+  <!-- Окно результата -->
+  <div class="modal-overlay" id="result-modal" style="display:none">
+    <div class="modal-box">
+      <div class="result-rarity" id="result-rarity"></div>
+      <div class="result-item" id="result-item"></div>
+      <button id="btn-result-close">Забрать</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="case.js"></script>
+</body>
+</html>
